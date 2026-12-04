@@ -34,7 +34,7 @@ import java.util.Locale
 class ChartActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        val store = Store(this.applicationContext); DollarArchive.init(applicationContext); AutoBubble.init(applicationContext)
+        val store = Store(this.applicationContext); DollarArchive.init(applicationContext); AutoBubble.init(applicationContext); AlertWorker.askPermission(this); AlertWorker.schedule(applicationContext)
         setContent {
             MaterialTheme(colorScheme = lightColorScheme()) {
                 Surface(modifier = Modifier.fillMaxSize(), color = Color.White) {
