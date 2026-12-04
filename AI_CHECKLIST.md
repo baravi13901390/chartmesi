@@ -18,8 +18,8 @@
 2. Change only what the task needs. Do not rewrite or rename unrelated files.
 3. NEVER send full files, no matter how big or small. Give ONLY Find & Replace edits: the file name, the exact text to FIND (copied exactly from the file you read), and the text to REPLACE it with.
    The FIND text must be ONE single line with no spaces at the start of the line (multi-line FIND text is not found by the editor). The owner cannot move or delete code, so the REPLACE text must contain everything that should be there.
-   Put every FIND and every REPLACE in its own separate code box.4. Use only libraries already in build.gradle.kts. If a new one is needed, say so first and wait for approval.
-5. Never put passwords, API keys or tokens in code or in this repo.
+   Put every FIND and every REPLACE in its own separate code box.
+4. Use only libraries already in build.gradle.kts. If a new one is needed, say so first and wait for approval.5. Never put passwords, API keys or tokens in code or in this repo.
 6. Answer the owner in Persian, in simple language. Code and comments stay in English.
 7. If the request is unclear, ask ONE short question before doing anything.
 8. Give ALL the steps of one task in ONE message (the owner has a message limit). Do not wait for "next" between steps. For a new file: tell him to create the file, then give code boxes of 100 to 200 lines one after another in the same message, and tell him to paste them at the end of the file.
