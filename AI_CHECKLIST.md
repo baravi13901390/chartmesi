@@ -21,6 +21,7 @@
 5. Never put passwords, API keys or tokens in code or in this repo.
 6. Answer the owner in Persian, in simple language. Code and comments stay in English.
 7. If the request is unclear, ask ONE short question before doing anything.
+8. 8. Give code in chunks of about 200 lines. After each chunk, say which file and which lines it covers, then WAIT for the owner to say "next" before sending the following chunk.
 
 ## Before finishing a task
 - [ ] Owner said OK before any code was written
