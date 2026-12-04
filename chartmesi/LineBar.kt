@@ -58,7 +58,7 @@ fun LineBar(state: ChartState, lines: LineHub, hub: ChannelHub) {
         }
         Pill("پاک خط", false) { lines.clearSel(tfSec) }
         Pill("پاک همه خط", false) { lines.clearTf(tfSec) }
-        Pill("حباب خودکار", AutoBubble.on) { AutoBubble.toggle(state) }; for (c in lineColors.take(1).take(0)) {
+        Pill("حباب خودکار", AutoBubble.on) { AutoBubble.toggle(state) }; for (c in lineColors) {
             val on = lines.color == c
             Box(
                 modifier = Modifier

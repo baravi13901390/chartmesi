@@ -68,7 +68,7 @@ fun HubBar(state: ChartState, hub: ChannelHub, lines: LineHub) {
                         if (on) Color.Black else Color.LightGray,
                         CircleShape
                     )
-                    .clickable { lines.pickColor(c) }
+                    .clickable { hub.pickColor(c) }
             )
         }
     }
