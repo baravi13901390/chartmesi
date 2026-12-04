@@ -75,8 +75,15 @@ object OunceSource {
         val l = q.getJSONArray("low")
         val c = q.getJSONArray("close")
         val out = ArrayList<Candle>()
+        var nulls = 0
         for (i in 0 until ts.length()) {
-            if (o.isNull(i) || h.isNull(i) || l.isNull(i) || c.isNull(i)) continue
+            if (o.isNull(i) || h.isNull(i) || l.isNull(i) || c.isNull(i)) {
+                nulls++
+                val prev = out.lastOrNull()
+                if (prev != null && nulls <= 3) out.add(Candle(ts.getLong(i), prev.close, prev.close, prev.close, prev.close))
+                continue
+            }
+            nulls = 0
             out.add(Candle(ts.getLong(i), o.getDouble(i), h.getDouble(i), l.getDouble(i), c.getDouble(i)))
         }
         return out

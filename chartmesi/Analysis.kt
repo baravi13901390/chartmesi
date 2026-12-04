@@ -68,7 +68,7 @@ fun ChartState.convertTo(list: List<Candle>): List<Candle> {
             while (j + 1 < hist.size && hist[j + 1].first <= c.time) j++
             d = if (j >= 0) hist[j].second else DollarArchive.pick(c.time, if (hist.isNotEmpty()) hist[0].second else dollar)
         }
-        val m = d * k
+        val m = d * k * AutoBubble.ratio(c.time, i == list.lastIndex, bubble)
         out.add(Candle(c.time, c.open * m, c.high * m, c.low * m, c.close * m))
     }
     return out

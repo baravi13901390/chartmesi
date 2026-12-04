@@ -55,6 +55,41 @@ object AutoBubble {
 
     // حبابِ نمونه‌ی ذخیره‌شده برای زمان t. قبل از اولین نمونه، همان اولین نمونه
     private fun histAt(t: Long): Double? {
+        val n = ts.size
+        if (n == 0) return null
+        if (t <= ts[0]) return vs[0]
+        var lo = 0
+        var hi = n - 1
+        var best = 0
+        while (lo <= hi) {
+            val mid = (lo + hi) / 2
+            if (ts[mid] <= t) {
+                best = mid
+                lo = mid + 1
+            } else {
+                hi = mid - 1
+            }
+        }
+        val liveB = live
+        val t0 = ts[best]
+        val v0 = vs[best]
+        val nowSec = System.currentTimeMillis() / 1000
+        val t1: Long
+        val v1: Double
+        if (best + 1 < n) {
+            t1 = ts[best + 1]
+            v1 = vs[best + 1]
+        } else if (liveB != null && nowSec > t0) {
+            t1 = nowSec
+            v1 = liveB
+        } else {
+            return v0
+        }
+        if (t1 <= t0 || t >= t1) return v1
+        return v0 + (v1 - v0) * (t - t0).toDouble() / (t1 - t0).toDouble()
+    }
+
+    private fun histAtOld(t: Long): Double? {
         if (ts.isEmpty()) return null
         var lo = 0
         var hi = ts.size - 1
