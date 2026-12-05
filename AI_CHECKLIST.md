@@ -31,11 +31,11 @@
 - [ ] Added a line to the Change log
 
 ## Status
-- Done: (TODO)
-- In progress: (TODO)
-- Known bugs: (TODO)
-- Next: (TODO)
-
+- Done: price chart in toman, vertical zoom, multi channels with 6 handles, line and horizontal line tools, analysis button with extra signals (candles, MACD, Bollinger, RSI divergence, early W/M), dollar archive, auto bubble (also used in analysis), refresh button, history reload right after internet returns
+- In progress: testing the reconnect fix in Loop.kt (airplane mode 30 seconds, then check candles)
+- Known bugs: color row in HubBar.kt calls lines.pickColor (changes line color, not channel color); color loop in LineBar.kt is empty (take(1).take(0)); Channel.kt and ChannelUi.kt (old single channel) are unused; auto bubble value may differ from Taban Gohar app
+- Next: check auto bubble value against Taban Gohar; run app in background when closed; percent from past data in analysis
 ## Change log
 - 2026-12-05 — حباب خودکار در تحلیل اعمال شد (Analysis.kt)؛ دکمه ریفرش گذاشته و وصل شد (ChartActivity.kt, CandleChart.kt)
-- (date) — what changed, which files
+- 2026-12-05 — بعد از قطعی اینترنت تاریخچه همان لحظه گرفته می‌شود (Loop.kt)
+- - (date) — what changed, which files
