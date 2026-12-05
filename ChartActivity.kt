@@ -49,6 +49,7 @@ class ChartActivity : ComponentActivity() {
 fun ChartScreen(state: ChartState) {
     var showSettings by remember { mutableStateOf(false) }; val ch = remember { ChannelState() }; val (hub, lines) = remember { Pair(ChannelHub(), LineHub()) }
     LaunchedEffect(Unit) { state.runLoop() }
+    LaunchedEffect(Unit) { state.screenAlertLoop(hub) }
     LaunchedEffect(state.tf) { state.loadHistory() }
     val lastCandle = state.shown.lastOrNull()
     val up = if (lastCandle != null) lastCandle.close >= lastCandle.open else true

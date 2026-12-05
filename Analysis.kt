@@ -68,7 +68,7 @@ fun ChartState.convertTo(list: List<Candle>): List<Candle> {
             while (j + 1 < hist.size && hist[j + 1].first <= c.time) j++
             d = if (j >= 0) hist[j].second else DollarArchive.pick(c.time, if (hist.isNotEmpty()) hist[0].second else dollar)
         }
-        val m = k * d * AutoBubble.ratio(c.time, i == list.lastIndex, bubble) * AutoBubble.ratio(c.time, i == list.lastIndex, bubble)
+        val m = k * d * AutoBubble.ratio(c.time, i == list.lastIndex, bubble)
         out.add(Candle(c.time, c.open * m, c.high * m, c.low * m, c.close * m))
     }
     return out
@@ -201,6 +201,22 @@ suspend fun runAnalysis(state: ChartState, hub: ChannelHub): String {
         if (pro.isNotEmpty()) sb.append("دلیل: ").append(pro.joinToString("، ") { it.text }).append("\n")
         if (con.isNotEmpty()) sb.append("نشانه مخالف: ").append(con.joinToString("، ") { it.text }).append("\n")
     }
-    sb.append("درصد از داده‌ی گذشته: در نسخه بعد. این تضمین آینده نیست.")
+    if (dir != 0) {
+        val parts = ArrayList<String>()
+        var tn = 0
+        var tw = 0
+        for (d in list) {
+            val r = withContext(Dispatchers.Default) { backtestTf(d.candles, d.tf.seconds, dir) }
+            if (r.first < 5) continue
+            tn += r.first
+            tw += r.second
+            parts.add(d.tf.label + " " + (r.second * 100 / r.first) + "٪")
+        }
+        if (tn > 0) {
+            sb.append("درصد از داده‌ی گذشته (سیگنال ").append(if (dir == 1) "صعودی" else "نزولی").append("): ")
+                .append(tw * 100 / tn).append("٪ از ").append(tn).append(" مورد. ").append(parts.joinToString("، ")).append("\n")
+        }
+    }
+    sb.append("این تضمین آینده نیست.")
     return sb.toString()
 }

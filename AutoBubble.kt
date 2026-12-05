@@ -23,6 +23,7 @@ object AutoBubble {
 
     // پیام برای نوشتن پایین صفحه
     var note = ""
+    var priceNote = ""
 
     private const val KEY = "geram18"
     private var sp: SharedPreferences? = null
@@ -144,6 +145,22 @@ object AutoBubble {
         return sb.toString().toDoubleOrNull() ?: 0.0
     }
 
+    // price of every gold, ounce and dollar key in the tgju file, for finding the right one
+    private fun priceList(o: JSONObject): String {
+        val out = ArrayList<String>()
+        val ks = o.keys()
+        while (ks.hasNext()) {
+            val k = ks.next()
+            val l = k.lowercase()
+            val hit = l.contains("geram") || l.contains("mesghal") || l.contains("abshode") ||
+                l.contains("gold") || l.contains("ounce") || l.startsWith("ons") || l.contains("dollar")
+            if (!hit) continue
+            val v = num(o.optJSONObject(k)?.optString("p", "") ?: "")
+            if (v > 0.0) out.add(k + "=" + v.toLong())
+        }
+        return out.take(20).joinToString(" ")
+    }
+
     // اسم کلیدهای مربوط به طلا، برای وقتی که فیلد پیدا نشد
     private fun names(o: JSONObject): String {
         val out = ArrayList<String>()
@@ -168,6 +185,7 @@ object AutoBubble {
             try {
                 val cur = JSONObject(Net.get("https://" + h + ".tgju.org/ajax.json"))
                     .getJSONObject("current")
+                priceNote = priceList(cur)
                 val o = cur.optJSONObject(KEY)
                     ?: throw NoKey(KEY + " نبود. کلیدها: " + names(cur))
                 val v = num(o.optString("p", ""))
@@ -205,7 +223,7 @@ object AutoBubble {
             }
             live = b
             record(now, b)
-            note = "حباب خودکار: " + String.format(Locale.US, "%.2f", b) + "٪ | tgju: " + raw.toLong() + " | محاسبه: " + implied.toLong()
+            note = "حباب خودکار: " + String.format(Locale.US, "%.2f", b) + "٪ | tgju: " + raw.toLong() + " | محاسبه: " + implied.toLong() + " | " + priceNote
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
