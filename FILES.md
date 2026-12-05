@@ -39,3 +39,5 @@ Do NOT write code until the owner says OK. Answer the owner in Persian.
 - https://raw.githubusercontent.com/baravi13901390/chartmesi/refs/heads/main/chartmesi/Net.kt
 - https://raw.githubusercontent.com/baravi13901390/chartmesi/refs/heads/main/chartmesi/Signals.kt
 - https://raw.githubusercontent.com/baravi13901390/chartmesi/refs/heads/main/chartmesi/Store.kt
+- - https://raw.githubusercontent.com/baravi13901390/chartmesi/refs/heads/main/Backtest.kt
+- https://raw.githubusercontent.com/baravi13901390/chartmesi/refs/heads/main/ScreenAlert.kt
