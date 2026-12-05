@@ -41,3 +41,24 @@
 - - 2026-12-05 — باگ ضرب دوبل حباب در تحلیل درست شد (Analysis.kt)؛ درصد از داده‌ی گذشته ساخته شد (Backtest.kt، Analysis.kt)؛ هشدار خودکار روی صفحه هر ۵ دقیقه، با همان حد ۸۵٪ (ScreenAlert.kt، ChartActivity.kt)
 - 2026-12-05 — نوار پایین حالا قیمت کلیدهای tgju (۱۸ عیار، مثقال، انس، دلار) را هم می‌نویسد تا منبع تابان‌گوهر پیدا شود (AutoBubble.kt)
 - - (date) — what changed, which files
+## Done (2026-12-05)
+- [x] Analysis.kt: convertTo uses AutoBubble.ratio (checked: one call only)
+- [x] Net.kt: parse fills missing candles (replaced by skip-gaps change, see below)
+- [x] AutoBubble.kt: histAt interpolates between saved samples, old one kept as histAtOld
+- [x] AlertWorker.kt added: WorkManager every 15 minutes, notification when direction strength is above 70 percent
+- [x] build.gradle.kts: androidx.work:work-runtime-ktx:2.9.1 added
+- [x] AndroidManifest.xml: POST_NOTIFICATIONS added
+- [x] ChartActivity.kt: calls AlertWorker.askPermission and AlertWorker.schedule
+
+## Applied in Android Studio, still to test on the phone
+- [ ] Net.kt: missing candles are skipped, no fake flat candles (check the dash candles are gone)
+- [ ] ChartReset.kt, CandleChart.kt, ChartActivity.kt: refresh button only on bottom left, only when chart is moved or zoomed
+- [ ] ChartActivity.kt, Dialogs.kt: status line moved from under the chart into the settings dialog
+- [ ] HubBar.kt, LineBar.kt: one color row, used for channels and lines
+- [ ] Analysis.kt: analysis text no longer says buy or sell, only chance of rise or fall
+
+## Not done yet
+- [ ] Tabangohar bubble formula check
+- [ ] In-app banner for the 70 percent alert (now only the notification)
+- [ ] FILES.md: add AlertWorker.kt, Backtest.kt, AndroidManifest.xml, build.gradle.kts links
+- [ ] Merge 32 files into 7 groups
