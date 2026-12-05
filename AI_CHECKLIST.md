@@ -37,4 +37,4 @@
 - Next: (TODO)
 
 ## Change log
-- (date) — what changed, which files
+- 2026-12-05 — حباب خودکار در تحلیل اعمال شد (Analysis.kt)؛ دکمه ریفرش گذاشته و وصل شد (ChartActivity.kt, CandleChart.kt)
