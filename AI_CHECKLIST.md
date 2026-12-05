@@ -38,4 +38,5 @@
 ## Change log
 - 2026-12-05 — حباب خودکار در تحلیل اعمال شد (Analysis.kt)؛ دکمه ریفرش گذاشته و وصل شد (ChartActivity.kt, CandleChart.kt)
 - 2026-12-05 — بعد از قطعی اینترنت تاریخچه همان لحظه گرفته می‌شود (Loop.kt)
+- - 2026-12-05 — باگ ضرب دوبل حباب در تحلیل درست شد (Analysis.kt)؛ درصد از داده‌ی گذشته ساخته شد (Backtest.kt، Analysis.kt)؛ هشدار خودکار روی صفحه هر ۵ دقیقه، با همان حد ۸۵٪ (ScreenAlert.kt، ChartActivity.kt)
 - - (date) — what changed, which files
